@@ -820,9 +820,11 @@ async def revise_published_submission(
     discipline = body.discipline.strip()
     subdiscipline = (body.subdiscipline or "").strip() or None
     venue = (body.venue or "").strip() or None
-    tags = normalize_string_list(body.tags, max_items=50) or normalize_string_list(
-        [discipline, subdiscipline], max_items=50
-    ) or []
+    tags = (
+        normalize_string_list(body.tags, max_items=50)
+        or normalize_string_list([discipline, subdiscipline], max_items=50)
+        or []
+    )
     keywords = normalize_string_list(body.keywords, max_items=50) or []
     body_markdown = body.body_markdown.strip()
     if not body_markdown:
